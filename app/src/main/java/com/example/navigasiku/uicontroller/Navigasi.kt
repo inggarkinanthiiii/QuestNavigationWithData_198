@@ -20,4 +20,36 @@ enum class Navigasi {
     Formulir,
     Detail
 }
+
+@Composable
+fun DataApp(
+    viewModel: SiswaViewModel = viewModel(),
+    navController: NavHostController = rememberNavController()
+){
+    Scaffold { isiRuang ->
+        val uiState = viewModel.statusUI.collectAsState()
+        NavHost(
+            navController = navController,
+            startDestination = Navigasi.Formulir.name,
+            modifier = Modifier.padding(isiRuang)
+        ) {
+            composable(route = Navigasi.Formulir.name) {
+                // PERBAIKAN: Gunakan .current untuk mendapatkan Context
+                val konteks = LocalContext.current
+                FormIsian (
+                    pilihanJK = jenisK.map { id -> konteks.resources.getString(id) },
+                    OnSubmitBtnClick = {
+                        viewModel.setSiswa(it)
+                        navController.navigate(Navigasi.Detail.name)
+                    }
+                )
+            }
+            composable(route = Navigasi.Detail.name) {
+                TampilData (
+                    statusUiSiswa = uiState.value,
+                    onBackButtonClick = { cancelAndBackToFormulir(navController) }
+                )
+            }
+        }
+    }
 }
