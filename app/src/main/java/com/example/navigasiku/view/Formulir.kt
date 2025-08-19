@@ -90,3 +90,25 @@ fun FormIsian(
                     }
                 }
             }
+            HorizontalDivider(modifier = Modifier
+                .padding(20.dp)
+                .width(250.dp), thickness = Thickness, color = Color.Red)
+            OutlinedTextField(
+                value = txtAlamat,
+                singleLine = true,
+                modifier = Modifier
+                    .width(250.dp),
+                label = {Text(text = "Alamat Lengkap")},
+                onValueChange = {txtAlamat = it},
+            )
+            Spacer(modifier = Modifier.height(30.dp))
+            Button(
+                modifier = Modifier.fillMaxWidth(1f),
+                enabled = txtAlamat.isNullOrEmpty(),
+                onClick = {OnSubmitBtnClick(listData)}
+            ) {
+                Text(stringResource(id = R.string.submit))
+            }
+        }
+    }
+}
